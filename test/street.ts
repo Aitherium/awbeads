@@ -138,6 +138,26 @@ key('e');
 check('E at an open door enters', entered.includes('spaces'), entered.join(','));
 still.destroy();
 
+console.log('startAt, re-clicking current place, and teleportTo');
+const entered2: string[] = [];
+const talked2: string[] = [];
+const spawned = createStreet(stage, {
+  places,
+  startAt: 'relay',
+  paused: true,
+  now: () => at(19),
+  onEnter: p => entered2.push(p.id),
+  onTalk: (n, p) => talked2.push(`${n.id}@${p.id}`),
+});
+check('startAt spawns at the requested storefront', spawned.near()?.id === 'relay', String(spawned.near()?.id));
+spawned.walkTo('relay');
+check('walkTo on current place still fires onEnter immediately', entered2.includes('relay'), entered2.join(','));
+spawned.teleportTo('shop');
+check('teleportTo jumps to shop and talks to Aither', spawned.near()?.id === 'shop' && talked2.includes('aither@shop'), `${spawned.near()?.id} ${talked2.join(',')}`);
+spawned.teleportTo('spaces', { silent: true });
+check('teleportTo silent moves without firing onEnter', spawned.near()?.id === 'spaces' && !entered2.includes('spaces'));
+spawned.destroy();
+
 
 console.log('props, bubbles and words');
 const used: string[] = [];

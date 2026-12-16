@@ -64,6 +64,8 @@ export interface StreetOptions {
   now?: () => Date;
   sky?: SkyOptions;
   paused?: boolean;
+  /** Where the player starts (a place id); falls back to the first storefront. */
+  startAt?: string;
   /** No rain, no walking crowd, no twinkle: one still frame per minute. */
   reducedMotion?: boolean;
   fps?: number;
@@ -84,6 +86,8 @@ export interface StreetHandle {
   pause(): void;
   resume(): void;
   destroy(): void;
+  /** Jump straight to a place's door (no walking). */
+  teleportTo(id: string, opts?: { silent?: boolean }): void;
   /** Walk to a place's door. */
   walkTo(id: string): void;
   /** A speech bubble over an agent ('npc id') or over you ('you'), for `ms`. */
@@ -102,7 +106,8 @@ export const BLOCK_W = 112; // street units per storefront
 const GAP_W = 40; // alley between storefronts (props live here)
 const EDGE_W = 72; // street before the first and after the last door
 const DOOR_REACH = 30; // how close counts as "at the door"
-const WALK_SPEED = 72; // street units per second
+const WALK_SPEED = 72; // street units per second (keyboard)
+const AUTO_WALK_SPEED = 132; // street units per second (click / nav walk-to)
 const GROUND = 150; // street line, art pixels from the top of a 180-px tall view
 
 const KIND_COLOR: Record<StreetPlaceKind, string> = {
@@ -183,6 +188,10 @@ export function createStreet(container: HTMLElement, options: StreetOptions): St
   }
 
   let playerX = layout.length ? layout[0].x : EDGE_W;
+  if (options.startAt) {
+    const s = layout.find(l => l.id === options.startAt);
+    if (s) playerX = s.x;
+  }
   let facing = 1;
   let moving = false;
   let walkT = 0;
@@ -256,9 +265,30 @@ export function createStreet(container: HTMLElement, options: StreetOptions): St
     else if (!p.closed) options.onEnter?.(p);
   }
 
+  function teleportTo(id: string, opts?: { silent?: boolean }): void {
+    const l = layout.find(q => q.id === id);
+    if (!l) return;
+    playerX = l.x;
+    target = null;
+    arriveAt = null;
+    moving = false;
+    updateNear();
+    draw(clock);
+    if (!opts?.silent) arrive(`place:${id}`);
+  }
+
   function walkToX(x: number, key: string | null): void {
     target = Math.min(length - 8, Math.max(8, x));
     arriveAt = key;
+    if (Math.abs(target - playerX) <= 1) {
+      playerX = target;
+      target = null;
+      arriveAt = null;
+      updateNear();
+      draw(clock);
+      if (key) arrive(key);
+      return;
+    }
     if (reduced) {
       playerX = target;
       target = null;
@@ -278,7 +308,8 @@ export function createStreet(container: HTMLElement, options: StreetOptions): St
     if (dir !== 0) {
       facing = dir;
       walkT += dt;
-      let nx = playerX + dir * WALK_SPEED * dt;
+      const speed = held !== 0 ? WALK_SPEED : AUTO_WALK_SPEED;
+      let nx = playerX + dir * speed * dt;
       if (target !== null && Math.sign(target - nx) !== dir) {
         nx = target;
         target = null;
@@ -892,6 +923,9 @@ export function createStreet(container: HTMLElement, options: StreetOptions): St
       const l = layout.find(q => q.id === id);
       if (!l) return;
       walkToX(l.x, `place:${id}`);
+    },
+    teleportTo(id: string, opts?: { silent?: boolean }) {
+      teleportTo(id, opts);
     },
     say(who: string, text: string, ms = 4500) {
       const i = bubbles.findIndex(b => b.who === who);
