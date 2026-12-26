@@ -3,6 +3,7 @@ export { hash } from './core/hash';
 export * from './scene';
 export type {
   BeadData,
+  BeadFitInsets,
   BeadLink,
   BeadLinkKind,
   BeadNode,

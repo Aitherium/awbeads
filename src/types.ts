@@ -59,6 +59,17 @@ export interface BeadStats {
   stations: number;
 }
 
+/**
+ * Viewport padding (px) reserved for host overlay chrome (sidebars, top bars, drawers).
+ * `computeFit()` sizes and centres the graph inside `[left, width - right] x [top, height - bottom]`.
+ */
+export interface BeadFitInsets {
+  top?: number;
+  right?: number;
+  bottom?: number;
+  left?: number;
+}
+
 export interface BeadSpaceOptions {
   /**
    * Where the sprite PNGs live, no trailing slash. Defaults to `/assets/kenney-simple-space`.
@@ -85,6 +96,12 @@ export interface BeadSpaceOptions {
    * scale 1 while the graph spills off every edge. Default true.
    */
   fitToContent?: boolean;
+  /**
+   * Optional viewport insets (px) reserved for host overlay chrome (left strips, top bars,
+   * right rails). When set, `fit()` and auto-fit frame and centre the universe inside the
+   * remaining usable box. Can also be updated dynamically via `BeadSpaceHandle.setFitInsets`.
+   */
+  fitInsets?: BeadFitInsets;
   /**
    * Explicit cluster anchor points as normalised `[x, y]` in `0..1`. Omit to derive
    * anchors automatically — clusters are laid out on a ring, largest first.
@@ -215,6 +232,16 @@ export interface BeadSpaceHandle {
   reset(): void;
   /** Zoom the camera to frame the whole universe. */
   fit(): void;
+  /**
+   * Update viewport fit insets without recreating the engine. Recomputes `homeTransform`
+   * and, while auto-fit is active, re-frames the graph inside the new usable inset box.
+   */
+  setFitInsets(insets?: BeadFitInsets): void;
+  /**
+   * Update the `labelsAlwaysBelow` node-count threshold without recreating the engine,
+   * syncing `.bs-labels-on` and label collision culling immediately.
+   */
+  setLabelsAlwaysBelow(threshold: number): void;
   /** Clusters in render order with their assigned tint — for drawing a legend. */
   clusters(): Array<{ name: string; color: string; count: number }>;
   /** Re-measure the container. Called automatically by a ResizeObserver. */

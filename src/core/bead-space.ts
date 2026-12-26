@@ -36,6 +36,7 @@ import { hash } from './hash';
 import { cullLabels, estimateLabelWidth, type LabelBox } from './labels';
 import type {
   BeadData,
+  BeadFitInsets,
   BeadUpdateOptions,
   BeadLink,
   BeadNode,
@@ -86,6 +87,28 @@ interface SimLink extends Omit<BeadLink, 'source' | 'target'> {
 
 const endpointId = (endpoint: SimNode | string): string =>
   typeof endpoint === 'object' ? endpoint.id : endpoint;
+
+interface NormalizedInsets {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
+function normalizeInsets(insets?: BeadFitInsets): NormalizedInsets {
+  const clamp = (value: number | undefined): number =>
+    typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : 0;
+  return {
+    top: clamp(insets?.top),
+    right: clamp(insets?.right),
+    bottom: clamp(insets?.bottom),
+    left: clamp(insets?.left),
+  };
+}
+
+function insetsEqual(a: NormalizedInsets, b: NormalizedInsets): boolean {
+  return a.top === b.top && a.right === b.right && a.bottom === b.bottom && a.left === b.left;
+}
 
 /**
  * Lay clusters out on a ring, biggest first, so independent work streams get their own
@@ -171,6 +194,7 @@ export function createBeadSpace(
   let destroyed = false;
   let userMovedCamera = false;
   let tickCount = 0;
+  let fitInsets: NormalizedInsets = normalizeInsets(options.fitInsets);
   const fitTimers: number[] = [];
   const autoFit = (): boolean =>
     options.fitToContent !== false && !userMovedCamera && followedOwner === null;
@@ -253,6 +277,34 @@ export function createBeadSpace(
   let homeTransform = zoomIdentity;
   let followScale = 2.15;
 
+  function usableBox(): {
+    left: number;
+    top: number;
+    width: number;
+    height: number;
+    cx: number;
+    cy: number;
+  } {
+    const { top, right, bottom, left } = fitInsets;
+    const usableW = Math.max(120, width - left - right);
+    const usableH = Math.max(120, height - top - bottom);
+    return {
+      left,
+      top,
+      width: usableW,
+      height: usableH,
+      cx: left + usableW / 2,
+      cy: top + usableH / 2,
+    };
+  }
+
+  function defaultHomeTransform(): ZoomTransform {
+    const box = usableBox();
+    return zoomIdentity
+      .translate(box.cx - (width / 2) * homeScale, box.cy - (height / 2) * homeScale)
+      .scale(homeScale);
+  }
+
   function measure(): void {
     const rect = container.getBoundingClientRect();
     // Fall back to something sane when measured inside a display:none / zero-height parent.
@@ -261,9 +313,7 @@ export function createBeadSpace(
     clusterSpan = Math.min(width, height) * (width < 600 ? 0.2 : 0.15);
     homeScale = width <= 560 ? 0.76 : 1;
     followScale = width <= 560 ? 1.8 : 2.15;
-    homeTransform = zoomIdentity
-      .translate((width * (1 - homeScale)) / 2, (height * (1 - homeScale)) / 2)
-      .scale(homeScale);
+    homeTransform = defaultHomeTransform();
     svg.attr('viewBox', `0 0 ${width} ${height}`);
   }
 
@@ -353,8 +403,14 @@ export function createBeadSpace(
     return Math.min(11, 3.4 + Math.log1p(ageHours) * 0.72 + personalVariation);
   }
 
-  const labelsAlwaysBelow = options.labelsAlwaysBelow ?? 60;
+  let labelsAlwaysBelow = options.labelsAlwaysBelow ?? 60;
   const labelZoom = options.labelZoom ?? 1.6;
+
+  function updateLabelsForZoom(k = zoomTransform(svgElement).k): boolean {
+    const labelsOn = nodes.length <= labelsAlwaysBelow || k >= labelZoom;
+    root.classList.toggle('bs-labels-on', labelsOn);
+    return labelsOn;
+  }
 
   /**
    * Default label: the title, clipped. Titles carry the meaning (a service name, an agent
@@ -500,10 +556,7 @@ export function createBeadSpace(
       const t = event.transform as ZoomTransform;
       stage.attr('transform', t.toString());
       // Zooming in is the "tell me what these are" gesture — honour it.
-      root.classList.toggle(
-        'bs-labels-on',
-        nodes.length <= labelsAlwaysBelow || t.k >= labelZoom,
-      );
+      updateLabelsForZoom(t.k);
       if (options.parallax) {
         // Near stars drift at 6 %, far stars at 2 % of the camera: depth without a 3D engine.
         starfield.attr('transform', `translate(${(t.x * 0.06).toFixed(1)} ${(t.y * 0.06).toFixed(1)})`);
@@ -589,8 +642,9 @@ export function createBeadSpace(
 
   function followCamera(x: number, y: number): void {
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const { cx, cy } = usableBox();
     const transform = zoomIdentity
-      .translate(width / 2, height / 2)
+      .translate(cx, cy)
       .scale(followScale)
       .translate(-x, -y);
     svg.call(zoom.transform, transform);
@@ -619,13 +673,17 @@ export function createBeadSpace(
     }
     if (!Number.isFinite(minX) || maxX <= minX || maxY <= minY) return null;
 
+    const { width: usableW, height: usableH, cx, cy } = usableBox();
     const [minK, maxK] = options.scaleExtent ?? [0.3, 5];
     const scale = Math.max(
       minK,
-      Math.min(Math.min(2, maxK), 0.94 * Math.min(width / (maxX - minX), height / (maxY - minY))),
+      Math.min(
+        Math.min(2, maxK),
+        0.94 * Math.min(usableW / (maxX - minX), usableH / (maxY - minY)),
+      ),
     );
     return zoomIdentity
-      .translate(width / 2, height / 2)
+      .translate(cx, cy)
       .scale(scale)
       .translate(-(minX + maxX) / 2, -(minY + maxY) / 2);
   }
@@ -637,6 +695,7 @@ export function createBeadSpace(
     if (animate && motionAllowed) {
       svg.transition().duration(500).call(zoom.transform as never, transform);
     } else {
+      svg.interrupt();
       svg.call(zoom.transform, transform);
     }
   }
@@ -848,7 +907,7 @@ export function createBeadSpace(
       .text((node) => labelFor(node as SimNode));
 
     // A small universe is readable immediately; a crowded one waits for a zoom-in.
-    root.classList.toggle('bs-labels-on', nodes.length <= labelsAlwaysBelow);
+    updateLabelsForZoom();
 
     nodeSelection.call(
       drag<SVGGElement, SimNode>()
@@ -1175,7 +1234,13 @@ export function createBeadSpace(
       return;
     }
     simulation.stop();
-    if (!isFirst) return;
+    if (!isFirst) {
+      // Paint seeded/carried positions and re-frame so paused async updates do not leave
+      // newly added nodes unpositioned at (0, 0) or clipped outside fitInsets until resume.
+      renderTick();
+      if (autoFit()) fitToContent(false);
+      return;
+    }
     settleNow();
     // One frame of ships so they sit on their routes, not at the origin; animateShips
     // does not re-arm itself while paused.
@@ -1363,6 +1428,7 @@ export function createBeadSpace(
     } else {
       // Picks up any heat a paused ingest/resize left behind (heat() sets alpha only).
       if (simulation.alpha() > simulation.alphaMin()) simulation.restart();
+      if (autoFit()) fitToContent(false);
       if (motionAllowed && frame === null) frame = window.requestAnimationFrame(animateShips);
     }
   }
@@ -1448,6 +1514,10 @@ export function createBeadSpace(
     // except a LARGE field, which keeps its layout and is only re-framed: a synchronous
     // re-settle of 300+ bodies on every panel open is seconds of frozen phone.
     if (nodes.length < SYNC_SETTLE_NODES) heat(Math.max(simulation.alpha(), 0.3));
+    if (options.fitToContent !== false && nodes.length > 0) {
+      const fit = computeFit();
+      if (fit) homeTransform = fit;
+    }
     if (!followedOwner) svg.call(zoom.transform, homeTransform);
     options.onResize?.({ width, height });
   }
@@ -1472,7 +1542,8 @@ export function createBeadSpace(
   }
 
   function centeredOn(x: number, y: number, k: number): ZoomTransform {
-    return zoomIdentity.translate(width / 2, height / 2).scale(k).translate(-x, -y);
+    const { cx, cy } = usableBox();
+    return zoomIdentity.translate(cx, cy).scale(k).translate(-x, -y);
   }
 
   /** A NEW level arrives: `in` grows out of the centre, `out` pulls back from the anchor. */
@@ -1493,8 +1564,9 @@ export function createBeadSpace(
       start = anchor ? centeredOn(anchor.x, anchor.y, Math.min(fit.k * 4, (options.scaleExtent ?? [0.3, 5])[1])) : fit.scale(1.6);
     } else {
       // Grow out of the centre: start at a fraction of the framing scale, same centre.
-      const cx = fit.invertX(width / 2);
-      const cy = fit.invertY(height / 2);
+      const { cx: viewCx, cy: viewCy } = usableBox();
+      const cx = fit.invertX(viewCx);
+      const cy = fit.invertY(viewCy);
       start = centeredOn(cx, cy, fit.k * 0.28);
     }
     svg.interrupt('bs-flight');
@@ -1564,13 +1636,15 @@ export function createBeadSpace(
       const current = zoomTransform(svgElement);
       const [minK, maxK] = options.scaleExtent ?? [0.3, 5];
       const k = Math.max(minK, Math.min(maxK, current.k * factor));
-      return animateTo(centeredOn(current.invertX(width / 2), current.invertY(height / 2), k), opts?.duration ?? 420);
+      const { cx, cy } = usableBox();
+      return animateTo(centeredOn(current.invertX(cx), current.invertY(cy), k), opts?.duration ?? 420);
     },
     nodeNearCenter() {
       if (nodes.length === 0) return null;
       const t = zoomTransform(svgElement);
-      const cx = t.invertX(width / 2);
-      const cy = t.invertY(height / 2);
+      const { cx: viewCx, cy: viewCy } = usableBox();
+      const cx = t.invertX(viewCx);
+      const cy = t.invertY(viewCy);
       let best: SimNode | null = null;
       let bestD = Infinity;
       for (const node of nodes) {
@@ -1674,6 +1748,27 @@ export function createBeadSpace(
       // Animating here meant `fit()` did nothing until a transition timer fired, which is
       // both surprising for callers and untestable.
       fitToContent(false);
+    },
+    setFitInsets(insets?: BeadFitInsets) {
+      if (destroyed) return;
+      const next = normalizeInsets(insets);
+      if (insetsEqual(next, fitInsets)) return;
+      fitInsets = next;
+      const fit = computeFit();
+      homeTransform = fit ?? defaultHomeTransform();
+      if (autoFit()) fitToContent(false);
+    },
+    setLabelsAlwaysBelow(threshold: number) {
+      if (destroyed) return;
+      const next = Number.isFinite(threshold) ? threshold : 60;
+      if (next === labelsAlwaysBelow) return;
+      labelsAlwaysBelow = next;
+      const labelsOn = updateLabelsForZoom();
+      if (labelsOn && options.labelCollision) {
+        lastCull = 0;
+        cullLabelsNow();
+      }
+      scheduleLabelCull();
     },
     clusters: () =>
       clusterOrder.map((name, index) => ({
