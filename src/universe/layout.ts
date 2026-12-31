@@ -57,19 +57,17 @@ function sphereSlot(k: number): [number, number, number] {
 /** xyz for every node in `data.nodes` order (length = 3 * nodes). */
 export function layout3d(data: Pick<UniverseData, 'nodes'>): Float32Array {
   const index = indexUniverse(data);
-  const out = new Float32Array(data.nodes.length * 3);
-  const placed = new Set<string>();
+  const count = data.nodes.length;
+  const out = new Float32Array(count * 3);
+  const placed = new Uint8Array(count);
   const put = (node: UniverseNode, x: number, y: number, z: number) => {
     const i = index.order.get(node.id);
     if (i == null) return;
-    out[i * 3] = x;
-    out[i * 3 + 1] = y;
-    out[i * 3 + 2] = z;
-    placed.add(node.id);
-  };
-  const at = (id: string): [number, number, number] => {
-    const i = index.order.get(id) ?? 0;
-    return [out[i * 3], out[i * 3 + 1], out[i * 3 + 2]];
+    const o = i * 3;
+    out[o] = x;
+    out[o + 1] = y;
+    out[o + 2] = z;
+    placed[i] = 1;
   };
 
   const roots = index.children.get(null) ?? [];
@@ -82,13 +80,13 @@ export function layout3d(data: Pick<UniverseData, 'nodes'>): Float32Array {
     ...(root ? index.children.get(root.id) ?? [] : []),
     ...roots.filter((n) => n !== root),
   ].sort((a, b) => hash(a.id) - hash(b.id) || (a.id < b.id ? -1 : 1));
-  const taken = new Set<number>();
+  const taken = new Uint8Array(SPHERE_SLOTS);
   for (const node of sphere) {
     let slot = hash(`${node.id}#slot`) % SPHERE_SLOTS;
-    for (let tries = 0; taken.has(slot) && tries < SPHERE_SLOTS; tries += 1) {
+    for (let tries = 0; taken[slot] && tries < SPHERE_SLOTS; tries += 1) {
       slot = (slot + 1) % SPHERE_SLOTS;
     }
-    taken.add(slot);
+    taken[slot] = 1;
     const [x, y, z] = sphereSlot(slot);
     put(node, x * GALAXY_DISTANCE, y * GALAXY_DISTANCE, z * GALAXY_DISTANCE);
   }
@@ -99,30 +97,46 @@ export function layout3d(data: Pick<UniverseData, 'nodes'>): Float32Array {
     const parent = queue[q];
     const kids = index.children.get(parent.id) ?? [];
     if (!kids.length) continue;
-    const [px, py, pz] = at(parent.id);
+    const pi = (index.order.get(parent.id) ?? 0) * 3;
+    const px = out[pi];
+    const py = out[pi + 1];
+    const pz = out[pi + 2];
     const radius = ringRadius(parent.level, kids.length);
     const azimuth = hashFrac(`${parent.id}#axis`) * TAU;
     const tilt = (hashFrac(`${parent.id}#tilt`) - 0.5) * 0.9;
-    const ux = Math.cos(azimuth);
-    const uz = Math.sin(azimuth);
-    const vx = -Math.sin(azimuth) * Math.cos(tilt);
+    const cosAz = Math.cos(azimuth);
+    const sinAz = Math.sin(azimuth);
+    const cosTilt = Math.cos(tilt);
+    const ux = cosAz;
+    const uz = sinAz;
+    const vx = -sinAz * cosTilt;
     const vy = Math.sin(tilt);
-    const vz = Math.cos(azimuth) * Math.cos(tilt);
+    const vz = cosAz * cosTilt;
     for (const kid of kids) {
-      if (placed.has(kid.id)) continue;
+      const ki = index.order.get(kid.id);
+      if (ki == null || placed[ki]) continue;
       const theta = hashFrac(kid.id) * TAU;
       const r = radius * (0.82 + 0.36 * hashFrac(`${kid.id}#r`));
       const c = Math.cos(theta) * r;
       const s = Math.sin(theta) * r;
-      put(kid, px + c * ux + s * vx, py + s * vy, pz + c * uz + s * vz);
+      const ko = ki * 3;
+      out[ko] = px + c * ux + s * vx;
+      out[ko + 1] = py + s * vy;
+      out[ko + 2] = pz + c * uz + s * vz;
+      placed[ki] = 1;
       queue.push(kid);
     }
   }
   // Anything a cycle kept out of the tree still gets a stable, finite place.
-  for (const node of data.nodes) {
-    if (placed.has(node.id)) continue;
+  for (let i = 0; i < count; i += 1) {
+    if (placed[i]) continue;
+    const node = data.nodes[i];
     const [x, y, z] = sphereSlot(hash(node.id) % SPHERE_SLOTS);
-    put(node, x * GALAXY_DISTANCE * 1.4, y * GALAXY_DISTANCE * 1.4, z * GALAXY_DISTANCE * 1.4);
+    const o = i * 3;
+    out[o] = x * GALAXY_DISTANCE * 1.4;
+    out[o + 1] = y * GALAXY_DISTANCE * 1.4;
+    out[o + 2] = z * GALAXY_DISTANCE * 1.4;
+    placed[i] = 1;
   }
   return out;
 }

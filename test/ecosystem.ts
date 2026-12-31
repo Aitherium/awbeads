@@ -9,7 +9,7 @@
  *   npx esbuild test/ecosystem.ts --bundle --platform=node --format=esm \
  *     --outfile=test/ecosystem.mjs && node test/ecosystem.mjs
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -25,9 +25,23 @@ function check(name: string, cond: boolean, detail = '') {
   console.log(`  ${cond ? 'PASS' : 'FAIL'}  ${name}${cond ? '' : `  ${detail}`}`);
 }
 
-/** Read the real registry rather than a fixture, so drift shows up here. */
+/**
+ * Prefer the real monorepo registry so drift shows up there; when running in a
+ * standalone checkout of awbeads (no AitherOS/config/ecosystem.yaml), fall back
+ * to the committed representative YAML fixture so the full parser and adapter
+ * suite stays runnable offline.
+ */
+function resolveRegistryPath(): { path: string; source: 'env' | 'monorepo' | 'fixture' } {
+  const fromEnv = process.env.AITHER_ECOSYSTEM_YAML?.trim();
+  if (fromEnv && existsSync(fromEnv)) return { path: fromEnv, source: 'env' };
+  const monorepo = join(here, '..', '..', '..', '..', 'config', 'ecosystem.yaml');
+  if (existsSync(monorepo)) return { path: monorepo, source: 'monorepo' };
+  return { path: join(here, 'fixtures', 'ecosystem.sample.yaml'), source: 'fixture' };
+}
+
+/** Read the real registry when in-monorepo, else the standalone YAML fixture. */
 function realBricks(): EcosystemBrickRecord[] {
-  const path = join(here, '..', '..', '..', '..', 'config', 'ecosystem.yaml');
+  const { path } = resolveRegistryPath();
   const text = readFileSync(path, 'utf8');
   // A deliberately small reader: this test asserts the ADAPTER, and pulling a
   // yaml dependency into a package that ships to browsers to read one file in
@@ -129,7 +143,9 @@ const merged = withEcosystem(inner, data);
 check('merging keeps the interior', merged.nodes.some((n) => n.id === 'genesis'));
 check('merging adds the ecosystem', merged.nodes.length === inner.nodes.length + data.nodes.length);
 const twice = withEcosystem(merged, data);
-check('merging twice does not duplicate', twice.nodes.length === merged.nodes.length);
+check('merging twice does not duplicate nodes', twice.nodes.length === merged.nodes.length);
+check('merging twice does not duplicate links',
+  twice.links.length === merged.links.length, `${twice.links.length} vs ${merged.links.length}`);
 
 // ── does it actually RENDER? ─────────────────────────────────────────────────
 // Well-shaped data and a drawn universe are different claims, and smoke.ts

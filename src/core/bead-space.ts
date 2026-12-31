@@ -237,7 +237,7 @@ export function createBeadSpace(
   sheen.append('stop').attr('offset', '100%').attr('stop-color', '#000000').attr('stop-opacity', 0.35);
   const starfieldFar = svg.append('g').attr('class', 'bs-starfield bs-starfield-far');
   const starfield = svg.append('g').attr('class', 'bs-starfield');
-  const stage = svg.append('g');
+  const stage = svg.append('g').attr('class', 'bs-stage');
   const linkLayer = stage.append('g');
   const routeLayer = stage.append('g');
   const trailLayer = stage.append('g');
