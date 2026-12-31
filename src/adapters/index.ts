@@ -72,6 +72,7 @@ export {
   fromEcosystem,
   withEcosystem,
   type EcosystemBrickRecord,
+  type EcosystemPackRecord,
   type EcosystemOptions,
 } from './ecosystem';
 

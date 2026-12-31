@@ -1,0 +1,539 @@
+{
+  "agents": [
+    {
+      "id": "genesis",
+      "name": "Genesis",
+      "title": "Control Plane",
+      "ring": 0,
+      "category": "core",
+      "status": "active"
+    },
+    {
+      "id": "aither",
+      "name": "Aither",
+      "title": "Chief Architect",
+      "ring": 1,
+      "category": "core",
+      "status": "active",
+      "parentAgent": "genesis"
+    },
+    {
+      "id": "atlas",
+      "name": "Atlas",
+      "title": "PM & Expeditions",
+      "ring": 2,
+      "category": "orchestrator",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "title": "Research",
+      "ring": 2,
+      "category": "orchestrator",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "demiurge",
+      "name": "Demiurge",
+      "title": "Builder",
+      "ring": 2,
+      "category": "orchestrator",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "hydra",
+      "name": "Hydra",
+      "title": "Reviewer",
+      "ring": 2,
+      "category": "orchestrator",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "iris",
+      "name": "Iris",
+      "title": "Vision & Art",
+      "ring": 2,
+      "category": "specialist",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "vera",
+      "name": "Vera",
+      "title": "Verification",
+      "ring": 2,
+      "category": "specialist",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "saga",
+      "name": "Saga",
+      "title": "Chronicle",
+      "ring": 2,
+      "category": "specialist",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "hera",
+      "name": "Hera",
+      "title": "Operations",
+      "ring": 2,
+      "category": "specialist",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "athena",
+      "name": "Athena",
+      "title": "Strategy",
+      "ring": 2,
+      "category": "specialist",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "apollo",
+      "name": "Apollo",
+      "title": "Audio & Voice",
+      "ring": 2,
+      "category": "specialist",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "title": "Compute",
+      "ring": 2,
+      "category": "specialist",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "scribe",
+      "name": "Scribe",
+      "title": "Documentation",
+      "ring": 2,
+      "category": "specialist",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "terra",
+      "name": "Terra",
+      "title": "Storage",
+      "ring": 3,
+      "category": "elemental",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "ignis",
+      "name": "Ignis",
+      "title": "Inference",
+      "ring": 3,
+      "category": "elemental",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "aeros",
+      "name": "Aeros",
+      "title": "Network",
+      "ring": 3,
+      "category": "elemental",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "aqua",
+      "name": "Aqua",
+      "title": "Streams",
+      "ring": 3,
+      "category": "elemental",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "lux",
+      "name": "Lux",
+      "title": "UI",
+      "ring": 3,
+      "category": "elemental",
+      "status": "active",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "umbra",
+      "name": "Umbra",
+      "title": "Security",
+      "ring": 3,
+      "category": "elemental",
+      "status": "idle",
+      "parentAgent": "aither"
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "title": "Egress Guard",
+      "ring": 4,
+      "category": "knight",
+      "status": "active",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "sentinel",
+      "name": "Sentinel",
+      "title": "Audit Watch",
+      "ring": 4,
+      "category": "knight",
+      "status": "idle",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "vanguard",
+      "name": "Vanguard",
+      "title": "CI Runner",
+      "ring": 4,
+      "category": "knight",
+      "status": "active",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "warden",
+      "name": "Warden",
+      "title": "Lease Keeper",
+      "ring": 4,
+      "category": "knight",
+      "status": "idle",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "courier",
+      "name": "Courier",
+      "title": "Relay Router",
+      "ring": 4,
+      "category": "knight",
+      "status": "active",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "beacon",
+      "name": "Beacon",
+      "title": "Discovery",
+      "ring": 4,
+      "category": "knight",
+      "status": "idle",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "forger",
+      "name": "Forger",
+      "title": "Builder",
+      "ring": 4,
+      "category": "knight",
+      "status": "idle",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "arbiter",
+      "name": "Arbiter",
+      "title": "Decision Gate",
+      "ring": 4,
+      "category": "knight",
+      "status": "active",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "chronicler",
+      "name": "Chronicler",
+      "title": "Wiki",
+      "ring": 4,
+      "category": "knight",
+      "status": "dreaming",
+      "parentAgent": "atlas"
+    },
+    {
+      "id": "sloth",
+      "name": "Sloth",
+      "title": "Idle Sweeper",
+      "ring": 5,
+      "category": "sin",
+      "status": "dreaming",
+      "parentAgent": "hydra"
+    },
+    {
+      "id": "wrath",
+      "name": "Wrath",
+      "title": "Fault Injector",
+      "ring": 5,
+      "category": "sin",
+      "status": "idle",
+      "parentAgent": "hydra"
+    },
+    {
+      "id": "greed",
+      "name": "Greed",
+      "title": "Token Auditor",
+      "ring": 5,
+      "category": "sin",
+      "status": "active",
+      "parentAgent": "hydra"
+    },
+    {
+      "id": "envy",
+      "name": "Envy",
+      "title": "Benchmark Duel",
+      "ring": 5,
+      "category": "sin",
+      "status": "idle",
+      "parentAgent": "hydra"
+    },
+    {
+      "id": "pride",
+      "name": "Pride",
+      "title": "Spec Critic",
+      "ring": 5,
+      "category": "sin",
+      "status": "idle",
+      "parentAgent": "hydra"
+    },
+    {
+      "id": "gluttony",
+      "name": "Gluttony",
+      "title": "Context Trimmer",
+      "ring": 5,
+      "category": "sin",
+      "status": "idle",
+      "parentAgent": "hydra"
+    },
+    {
+      "id": "lust",
+      "name": "Lust",
+      "title": "Curiosity Probe",
+      "ring": 5,
+      "category": "sin",
+      "status": "dreaming",
+      "parentAgent": "hydra"
+    }
+  ],
+  "links": [
+    {
+      "from": "genesis",
+      "to": "aither",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "atlas",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "lyra",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "demiurge",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "hydra",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "iris",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "vera",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "saga",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "hera",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "athena",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "apollo",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "prometheus",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "scribe",
+      "type": "parent"
+    },
+    {
+      "from": "aither",
+      "to": "terra",
+      "type": "elemental-bond"
+    },
+    {
+      "from": "aither",
+      "to": "ignis",
+      "type": "elemental-bond"
+    },
+    {
+      "from": "aither",
+      "to": "aeros",
+      "type": "elemental-bond"
+    },
+    {
+      "from": "aither",
+      "to": "aqua",
+      "type": "elemental-bond"
+    },
+    {
+      "from": "aither",
+      "to": "lux",
+      "type": "elemental-bond"
+    },
+    {
+      "from": "aither",
+      "to": "umbra",
+      "type": "elemental-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "bastion",
+      "type": "knight-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "sentinel",
+      "type": "knight-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "vanguard",
+      "type": "knight-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "warden",
+      "type": "knight-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "courier",
+      "type": "knight-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "beacon",
+      "type": "knight-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "forger",
+      "type": "knight-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "arbiter",
+      "type": "knight-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "chronicler",
+      "type": "knight-bond"
+    },
+    {
+      "from": "hydra",
+      "to": "sloth",
+      "type": "sin-bond"
+    },
+    {
+      "from": "hydra",
+      "to": "wrath",
+      "type": "sin-bond"
+    },
+    {
+      "from": "hydra",
+      "to": "greed",
+      "type": "sin-bond"
+    },
+    {
+      "from": "hydra",
+      "to": "envy",
+      "type": "sin-bond"
+    },
+    {
+      "from": "hydra",
+      "to": "pride",
+      "type": "sin-bond"
+    },
+    {
+      "from": "hydra",
+      "to": "gluttony",
+      "type": "sin-bond"
+    },
+    {
+      "from": "hydra",
+      "to": "lust",
+      "type": "sin-bond"
+    },
+    {
+      "from": "atlas",
+      "to": "lyra",
+      "type": "collaborates"
+    },
+    {
+      "from": "lyra",
+      "to": "demiurge",
+      "type": "collaborates"
+    },
+    {
+      "from": "demiurge",
+      "to": "hydra",
+      "type": "collaborates"
+    },
+    {
+      "from": "hydra",
+      "to": "vera",
+      "type": "collaborates"
+    },
+    {
+      "from": "prometheus",
+      "to": "ignis",
+      "type": "orchestrates"
+    },
+    {
+      "from": "terra",
+      "to": "sentinel",
+      "type": "collaborates"
+    },
+    {
+      "from": "aeros",
+      "to": "courier",
+      "type": "collaborates"
+    }
+  ]
+}

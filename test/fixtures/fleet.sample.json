@@ -1,0 +1,1508 @@
+{
+  "services": {
+    "svc-core-000": {
+      "port": 8000,
+      "type": "platform",
+      "group": "core",
+      "layer": 0,
+      "description": "Sample core service 0",
+      "depends_on": [],
+      "docker": {
+        "container": "aither-svc-core-000"
+      }
+    },
+    "svc-inference-001": {
+      "port": 8001,
+      "type": "service",
+      "group": "inference",
+      "layer": 1,
+      "description": "Sample inference service 1",
+      "depends_on": [],
+      "docker": {
+        "container": "aither-svc-inference-001"
+      }
+    },
+    "svc-memory-002": {
+      "port": 8002,
+      "type": "service",
+      "group": "memory",
+      "layer": 2,
+      "description": "Sample memory service 2",
+      "depends_on": [],
+      "docker": {
+        "container": "aither-svc-memory-002"
+      }
+    },
+    "svc-gateway-003": {
+      "port": 8003,
+      "type": "service",
+      "group": "gateway",
+      "layer": 3,
+      "description": "Sample gateway service 3",
+      "depends_on": [],
+      "docker": {
+        "container": "aither-svc-gateway-003"
+      }
+    },
+    "svc-tools-004": {
+      "port": 8004,
+      "type": "service",
+      "group": "tools",
+      "layer": 4,
+      "description": "Sample tools service 4",
+      "depends_on": [],
+      "docker": {
+        "container": "aither-svc-tools-004"
+      }
+    },
+    "svc-observability-005": {
+      "port": 8005,
+      "type": "service",
+      "group": "observability",
+      "layer": 5,
+      "description": "Sample observability service 5",
+      "depends_on": [],
+      "docker": {
+        "container": "aither-svc-observability-005"
+      }
+    },
+    "svc-core-006": {
+      "port": 8006,
+      "type": "platform",
+      "group": "core",
+      "layer": 6,
+      "description": "Sample core service 6",
+      "depends_on": [
+        "svc-core-000"
+      ],
+      "docker": {
+        "container": "aither-svc-core-006"
+      }
+    },
+    "svc-inference-007": {
+      "port": 8007,
+      "type": "service",
+      "group": "inference",
+      "layer": 7,
+      "description": "Sample inference service 7",
+      "depends_on": [
+        "svc-inference-001"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-007"
+      }
+    },
+    "svc-memory-008": {
+      "port": 8008,
+      "type": "service",
+      "group": "memory",
+      "layer": 8,
+      "description": "Sample memory service 8",
+      "depends_on": [
+        "svc-memory-002"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-008"
+      }
+    },
+    "svc-gateway-009": {
+      "port": 8009,
+      "type": "service",
+      "group": "gateway",
+      "layer": 9,
+      "description": "Sample gateway service 9",
+      "depends_on": [
+        "svc-gateway-003"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-009"
+      }
+    },
+    "svc-tools-010": {
+      "port": 8010,
+      "type": "service",
+      "group": "tools",
+      "layer": 0,
+      "description": "Sample tools service 10",
+      "depends_on": [
+        "svc-tools-004",
+        "svc-nonexistent-upstream"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-010"
+      }
+    },
+    "svc-observability-011": {
+      "port": 8011,
+      "type": "service",
+      "group": "observability",
+      "layer": 1,
+      "description": "Sample observability service 11",
+      "depends_on": [
+        "svc-observability-005"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-011"
+      }
+    },
+    "svc-core-012": {
+      "port": 8012,
+      "type": "platform",
+      "group": "core",
+      "layer": 2,
+      "description": "Sample core service 12",
+      "depends_on": [
+        "svc-core-006"
+      ],
+      "docker": {
+        "container": "aither-svc-core-012"
+      }
+    },
+    "svc-inference-013": {
+      "port": 8013,
+      "type": "service",
+      "group": "inference",
+      "layer": 3,
+      "description": "Sample inference service 13",
+      "depends_on": [
+        "svc-inference-007"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-013"
+      }
+    },
+    "svc-memory-014": {
+      "port": 8014,
+      "type": "service",
+      "group": "memory",
+      "layer": 4,
+      "description": "Sample memory service 14",
+      "depends_on": [
+        "svc-memory-008"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-014"
+      }
+    },
+    "svc-gateway-015": {
+      "port": 8015,
+      "type": "service",
+      "group": "gateway",
+      "layer": 5,
+      "description": "Sample gateway service 15",
+      "depends_on": [
+        "svc-gateway-009"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-015"
+      }
+    },
+    "svc-tools-016": {
+      "port": 8016,
+      "type": "service",
+      "group": "tools",
+      "layer": 6,
+      "description": "Sample tools service 16",
+      "depends_on": [
+        "svc-tools-010"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-016"
+      }
+    },
+    "svc-observability-017": {
+      "port": 8017,
+      "type": "service",
+      "group": "observability",
+      "layer": 7,
+      "description": "Sample observability service 17",
+      "depends_on": [
+        "svc-observability-011"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-017"
+      }
+    },
+    "svc-core-018": {
+      "port": 8018,
+      "type": "platform",
+      "group": "core",
+      "layer": 8,
+      "description": "Sample core service 18",
+      "depends_on": [
+        "svc-core-012"
+      ],
+      "docker": {
+        "container": "aither-svc-core-018"
+      }
+    },
+    "svc-inference-019": {
+      "port": 8019,
+      "type": "service",
+      "group": "inference",
+      "layer": 9,
+      "description": "Sample inference service 19",
+      "depends_on": [
+        "svc-inference-013"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-019"
+      }
+    },
+    "svc-memory-020": {
+      "port": 8020,
+      "type": "service",
+      "group": "memory",
+      "layer": 0,
+      "description": "Sample memory service 20",
+      "depends_on": [
+        "svc-memory-014"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-020"
+      }
+    },
+    "svc-gateway-021": {
+      "port": 8021,
+      "type": "service",
+      "group": "gateway",
+      "layer": 1,
+      "description": "Sample gateway service 21",
+      "depends_on": [
+        "svc-gateway-015"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-021"
+      }
+    },
+    "svc-tools-022": {
+      "port": 8022,
+      "type": "service",
+      "group": "tools",
+      "layer": 2,
+      "description": "Sample tools service 22",
+      "depends_on": [
+        "svc-tools-016"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-022"
+      }
+    },
+    "svc-observability-023": {
+      "port": 8023,
+      "type": "service",
+      "group": "observability",
+      "layer": 3,
+      "description": "Sample observability service 23",
+      "depends_on": [
+        "svc-observability-017"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-023"
+      }
+    },
+    "svc-core-024": {
+      "port": 8024,
+      "type": "platform",
+      "group": "core",
+      "layer": 4,
+      "description": "Sample core service 24",
+      "depends_on": [
+        "svc-core-018"
+      ],
+      "docker": {
+        "container": "aither-svc-core-024"
+      }
+    },
+    "svc-inference-025": {
+      "port": 8025,
+      "type": "service",
+      "group": "inference",
+      "layer": 5,
+      "description": "Sample inference service 25",
+      "depends_on": [
+        "svc-inference-019"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-025"
+      }
+    },
+    "svc-memory-026": {
+      "port": 8026,
+      "type": "service",
+      "group": "memory",
+      "layer": 6,
+      "description": "Sample memory service 26",
+      "depends_on": [
+        "svc-memory-020"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-026"
+      }
+    },
+    "svc-gateway-027": {
+      "port": 8027,
+      "type": "service",
+      "group": "gateway",
+      "layer": 7,
+      "description": "Sample gateway service 27",
+      "depends_on": [
+        "svc-gateway-021"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-027"
+      }
+    },
+    "svc-tools-028": {
+      "port": 8028,
+      "type": "service",
+      "group": "tools",
+      "layer": 8,
+      "description": "Sample tools service 28",
+      "depends_on": [
+        "svc-tools-022"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-028"
+      }
+    },
+    "svc-observability-029": {
+      "port": 8029,
+      "type": "service",
+      "group": "observability",
+      "layer": 9,
+      "description": "Sample observability service 29",
+      "depends_on": [
+        "svc-observability-023"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-029"
+      }
+    },
+    "svc-core-030": {
+      "port": 8030,
+      "type": "platform",
+      "group": "core",
+      "layer": 0,
+      "description": "Sample core service 30",
+      "depends_on": [
+        "svc-core-024"
+      ],
+      "docker": {
+        "container": "aither-svc-core-030"
+      }
+    },
+    "svc-inference-031": {
+      "port": 8031,
+      "type": "service",
+      "group": "inference",
+      "layer": 1,
+      "description": "Sample inference service 31",
+      "depends_on": [
+        "svc-inference-025"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-031"
+      }
+    },
+    "svc-memory-032": {
+      "port": 8032,
+      "type": "service",
+      "group": "memory",
+      "layer": 2,
+      "description": "Sample memory service 32",
+      "depends_on": [
+        "svc-memory-026"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-032"
+      }
+    },
+    "svc-gateway-033": {
+      "port": 8033,
+      "type": "service",
+      "group": "gateway",
+      "layer": 3,
+      "description": "Sample gateway service 33",
+      "depends_on": [
+        "svc-gateway-027"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-033"
+      }
+    },
+    "svc-tools-034": {
+      "port": 8034,
+      "type": "service",
+      "group": "tools",
+      "layer": 4,
+      "description": "Sample tools service 34",
+      "depends_on": [
+        "svc-tools-028"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-034"
+      }
+    },
+    "svc-observability-035": {
+      "port": 8035,
+      "type": "service",
+      "group": "observability",
+      "layer": 5,
+      "description": "Sample observability service 35",
+      "depends_on": [
+        "svc-observability-029"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-035"
+      }
+    },
+    "svc-core-036": {
+      "port": 8036,
+      "type": "platform",
+      "group": "core",
+      "layer": 6,
+      "description": "Sample core service 36",
+      "depends_on": [
+        "svc-core-030"
+      ],
+      "docker": {
+        "container": "aither-svc-core-036"
+      }
+    },
+    "svc-inference-037": {
+      "port": 8037,
+      "type": "service",
+      "group": "inference",
+      "layer": 7,
+      "description": "Sample inference service 37",
+      "depends_on": [
+        "svc-inference-031"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-037"
+      }
+    },
+    "svc-memory-038": {
+      "port": 8038,
+      "type": "service",
+      "group": "memory",
+      "layer": 8,
+      "description": "Sample memory service 38",
+      "depends_on": [
+        "svc-memory-032"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-038"
+      }
+    },
+    "svc-gateway-039": {
+      "port": 8039,
+      "type": "service",
+      "group": "gateway",
+      "layer": 9,
+      "description": "Sample gateway service 39",
+      "depends_on": [
+        "svc-gateway-033"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-039"
+      }
+    },
+    "svc-tools-040": {
+      "port": 8040,
+      "type": "service",
+      "group": "tools",
+      "layer": 0,
+      "description": "Sample tools service 40",
+      "depends_on": [
+        "svc-tools-034"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-040"
+      }
+    },
+    "svc-observability-041": {
+      "port": 8041,
+      "type": "service",
+      "group": "observability",
+      "layer": 1,
+      "description": "Sample observability service 41",
+      "depends_on": [
+        "svc-observability-035"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-041"
+      }
+    },
+    "svc-core-042": {
+      "port": 8042,
+      "type": "platform",
+      "group": "core",
+      "layer": 2,
+      "description": "Sample core service 42",
+      "depends_on": [
+        "svc-core-036"
+      ],
+      "docker": {
+        "container": "aither-svc-core-042"
+      }
+    },
+    "svc-inference-043": {
+      "port": 8043,
+      "type": "service",
+      "group": "inference",
+      "layer": 3,
+      "description": "Sample inference service 43",
+      "depends_on": [
+        "svc-inference-037"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-043"
+      }
+    },
+    "svc-memory-044": {
+      "port": 8044,
+      "type": "service",
+      "group": "memory",
+      "layer": 4,
+      "description": "Sample memory service 44",
+      "depends_on": [
+        "svc-memory-038"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-044"
+      }
+    },
+    "svc-gateway-045": {
+      "port": 8045,
+      "type": "service",
+      "group": "gateway",
+      "layer": 5,
+      "description": "Sample gateway service 45",
+      "depends_on": [
+        "svc-gateway-039"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-045"
+      }
+    },
+    "svc-tools-046": {
+      "port": 8046,
+      "type": "service",
+      "group": "tools",
+      "layer": 6,
+      "description": "Sample tools service 46",
+      "depends_on": [
+        "svc-tools-040"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-046"
+      }
+    },
+    "svc-observability-047": {
+      "port": 8047,
+      "type": "service",
+      "group": "observability",
+      "layer": 7,
+      "description": "Sample observability service 47",
+      "depends_on": [
+        "svc-observability-041"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-047"
+      }
+    },
+    "svc-core-048": {
+      "port": 8048,
+      "type": "platform",
+      "group": "core",
+      "layer": 8,
+      "description": "Sample core service 48",
+      "depends_on": [
+        "svc-core-042"
+      ],
+      "docker": {
+        "container": "aither-svc-core-048"
+      }
+    },
+    "svc-inference-049": {
+      "port": 8049,
+      "type": "service",
+      "group": "inference",
+      "layer": 9,
+      "description": "Sample inference service 49",
+      "depends_on": [
+        "svc-inference-043"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-049"
+      }
+    },
+    "svc-memory-050": {
+      "port": 8050,
+      "type": "service",
+      "group": "memory",
+      "layer": 0,
+      "description": "Sample memory service 50",
+      "depends_on": [
+        "svc-memory-044",
+        "svc-nonexistent-upstream"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-050"
+      }
+    },
+    "svc-gateway-051": {
+      "port": 8051,
+      "type": "service",
+      "group": "gateway",
+      "layer": 1,
+      "description": "Sample gateway service 51",
+      "depends_on": [
+        "svc-gateway-045"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-051"
+      }
+    },
+    "svc-tools-052": {
+      "port": 8052,
+      "type": "service",
+      "group": "tools",
+      "layer": 2,
+      "description": "Sample tools service 52",
+      "depends_on": [
+        "svc-tools-046"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-052"
+      }
+    },
+    "svc-observability-053": {
+      "port": 8053,
+      "type": "service",
+      "group": "observability",
+      "layer": 3,
+      "description": "Sample observability service 53",
+      "depends_on": [
+        "svc-observability-047"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-053"
+      }
+    },
+    "svc-core-054": {
+      "port": 8054,
+      "type": "platform",
+      "group": "core",
+      "layer": 4,
+      "description": "Sample core service 54",
+      "depends_on": [
+        "svc-core-048"
+      ],
+      "docker": {
+        "container": "aither-svc-core-054"
+      }
+    },
+    "svc-inference-055": {
+      "port": 8055,
+      "type": "service",
+      "group": "inference",
+      "layer": 5,
+      "description": "Sample inference service 55",
+      "depends_on": [
+        "svc-inference-049"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-055"
+      }
+    },
+    "svc-memory-056": {
+      "port": 8056,
+      "type": "service",
+      "group": "memory",
+      "layer": 6,
+      "description": "Sample memory service 56",
+      "depends_on": [
+        "svc-memory-050"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-056"
+      }
+    },
+    "svc-gateway-057": {
+      "port": 8057,
+      "type": "service",
+      "group": "gateway",
+      "layer": 7,
+      "description": "Sample gateway service 57",
+      "depends_on": [
+        "svc-gateway-051"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-057"
+      }
+    },
+    "svc-tools-058": {
+      "port": 8058,
+      "type": "service",
+      "group": "tools",
+      "layer": 8,
+      "description": "Sample tools service 58",
+      "depends_on": [
+        "svc-tools-052"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-058"
+      }
+    },
+    "svc-observability-059": {
+      "port": 8059,
+      "type": "service",
+      "group": "observability",
+      "layer": 9,
+      "description": "Sample observability service 59",
+      "depends_on": [
+        "svc-observability-053"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-059"
+      }
+    },
+    "svc-core-060": {
+      "port": 8060,
+      "type": "platform",
+      "group": "core",
+      "layer": 0,
+      "description": "Sample core service 60",
+      "depends_on": [
+        "svc-core-054"
+      ],
+      "docker": {
+        "container": "aither-svc-core-060"
+      }
+    },
+    "svc-inference-061": {
+      "port": 8061,
+      "type": "service",
+      "group": "inference",
+      "layer": 1,
+      "description": "Sample inference service 61",
+      "depends_on": [
+        "svc-inference-055"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-061"
+      }
+    },
+    "svc-memory-062": {
+      "port": 8062,
+      "type": "service",
+      "group": "memory",
+      "layer": 2,
+      "description": "Sample memory service 62",
+      "depends_on": [
+        "svc-memory-056"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-062"
+      }
+    },
+    "svc-gateway-063": {
+      "port": 8063,
+      "type": "service",
+      "group": "gateway",
+      "layer": 3,
+      "description": "Sample gateway service 63",
+      "depends_on": [
+        "svc-gateway-057"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-063"
+      }
+    },
+    "svc-tools-064": {
+      "port": 8064,
+      "type": "service",
+      "group": "tools",
+      "layer": 4,
+      "description": "Sample tools service 64",
+      "depends_on": [
+        "svc-tools-058"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-064"
+      }
+    },
+    "svc-observability-065": {
+      "port": 8065,
+      "type": "service",
+      "group": "observability",
+      "layer": 5,
+      "description": "Sample observability service 65",
+      "depends_on": [
+        "svc-observability-059"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-065"
+      }
+    },
+    "svc-core-066": {
+      "port": 8066,
+      "type": "platform",
+      "group": "core",
+      "layer": 6,
+      "description": "Sample core service 66",
+      "depends_on": [
+        "svc-core-060"
+      ],
+      "docker": {
+        "container": "aither-svc-core-066"
+      }
+    },
+    "svc-inference-067": {
+      "port": 8067,
+      "type": "service",
+      "group": "inference",
+      "layer": 7,
+      "description": "Sample inference service 67",
+      "depends_on": [
+        "svc-inference-061"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-067"
+      }
+    },
+    "svc-memory-068": {
+      "port": 8068,
+      "type": "service",
+      "group": "memory",
+      "layer": 8,
+      "description": "Sample memory service 68",
+      "depends_on": [
+        "svc-memory-062"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-068"
+      }
+    },
+    "svc-gateway-069": {
+      "port": 8069,
+      "type": "service",
+      "group": "gateway",
+      "layer": 9,
+      "description": "Sample gateway service 69",
+      "depends_on": [
+        "svc-gateway-063"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-069"
+      }
+    },
+    "svc-tools-070": {
+      "port": 8070,
+      "type": "service",
+      "group": "tools",
+      "layer": 0,
+      "description": "Sample tools service 70",
+      "depends_on": [
+        "svc-tools-064"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-070"
+      }
+    },
+    "svc-observability-071": {
+      "port": 8071,
+      "type": "service",
+      "group": "observability",
+      "layer": 1,
+      "description": "Sample observability service 71",
+      "depends_on": [
+        "svc-observability-065"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-071"
+      }
+    },
+    "svc-core-072": {
+      "port": 8072,
+      "type": "platform",
+      "group": "core",
+      "layer": 2,
+      "description": "Sample core service 72",
+      "depends_on": [
+        "svc-core-066"
+      ],
+      "docker": {
+        "container": "aither-svc-core-072"
+      }
+    },
+    "svc-inference-073": {
+      "port": 8073,
+      "type": "service",
+      "group": "inference",
+      "layer": 3,
+      "description": "Sample inference service 73",
+      "depends_on": [
+        "svc-inference-067"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-073"
+      }
+    },
+    "svc-memory-074": {
+      "port": 8074,
+      "type": "service",
+      "group": "memory",
+      "layer": 4,
+      "description": "Sample memory service 74",
+      "depends_on": [
+        "svc-memory-068"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-074"
+      }
+    },
+    "svc-gateway-075": {
+      "port": 8075,
+      "type": "service",
+      "group": "gateway",
+      "layer": 5,
+      "description": "Sample gateway service 75",
+      "depends_on": [
+        "svc-gateway-069"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-075"
+      }
+    },
+    "svc-tools-076": {
+      "port": 8076,
+      "type": "service",
+      "group": "tools",
+      "layer": 6,
+      "description": "Sample tools service 76",
+      "depends_on": [
+        "svc-tools-070"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-076"
+      }
+    },
+    "svc-observability-077": {
+      "port": 8077,
+      "type": "service",
+      "group": "observability",
+      "layer": 7,
+      "description": "Sample observability service 77",
+      "depends_on": [
+        "svc-observability-071"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-077"
+      }
+    },
+    "svc-core-078": {
+      "port": 8078,
+      "type": "platform",
+      "group": "core",
+      "layer": 8,
+      "description": "Sample core service 78",
+      "depends_on": [
+        "svc-core-072"
+      ],
+      "docker": {
+        "container": "aither-svc-core-078"
+      }
+    },
+    "svc-inference-079": {
+      "port": 8079,
+      "type": "service",
+      "group": "inference",
+      "layer": 9,
+      "description": "Sample inference service 79",
+      "depends_on": [
+        "svc-inference-073"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-079"
+      }
+    },
+    "svc-memory-080": {
+      "port": 8080,
+      "type": "service",
+      "group": "memory",
+      "layer": 0,
+      "description": "Sample memory service 80",
+      "depends_on": [
+        "svc-memory-074"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-080"
+      }
+    },
+    "svc-gateway-081": {
+      "port": 8081,
+      "type": "service",
+      "group": "gateway",
+      "layer": 1,
+      "description": "Sample gateway service 81",
+      "depends_on": [
+        "svc-gateway-075"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-081"
+      }
+    },
+    "svc-tools-082": {
+      "port": 8082,
+      "type": "service",
+      "group": "tools",
+      "layer": 2,
+      "description": "Sample tools service 82",
+      "depends_on": [
+        "svc-tools-076"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-082"
+      }
+    },
+    "svc-observability-083": {
+      "port": 8083,
+      "type": "service",
+      "group": "observability",
+      "layer": 3,
+      "description": "Sample observability service 83",
+      "depends_on": [
+        "svc-observability-077"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-083"
+      }
+    },
+    "svc-core-084": {
+      "port": 8084,
+      "type": "platform",
+      "group": "core",
+      "layer": 4,
+      "description": "Sample core service 84",
+      "depends_on": [
+        "svc-core-078"
+      ],
+      "docker": {
+        "container": "aither-svc-core-084"
+      }
+    },
+    "svc-inference-085": {
+      "port": 8085,
+      "type": "service",
+      "group": "inference",
+      "layer": 5,
+      "description": "Sample inference service 85",
+      "depends_on": [
+        "svc-inference-079"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-085"
+      }
+    },
+    "svc-memory-086": {
+      "port": 8086,
+      "type": "service",
+      "group": "memory",
+      "layer": 6,
+      "description": "Sample memory service 86",
+      "depends_on": [
+        "svc-memory-080"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-086"
+      }
+    },
+    "svc-gateway-087": {
+      "port": 8087,
+      "type": "service",
+      "group": "gateway",
+      "layer": 7,
+      "description": "Sample gateway service 87",
+      "depends_on": [
+        "svc-gateway-081"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-087"
+      }
+    },
+    "svc-tools-088": {
+      "port": 8088,
+      "type": "service",
+      "group": "tools",
+      "layer": 8,
+      "description": "Sample tools service 88",
+      "depends_on": [
+        "svc-tools-082"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-088"
+      }
+    },
+    "svc-observability-089": {
+      "port": 8089,
+      "type": "service",
+      "group": "observability",
+      "layer": 9,
+      "description": "Sample observability service 89",
+      "depends_on": [
+        "svc-observability-083"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-089"
+      }
+    },
+    "svc-core-090": {
+      "port": 8090,
+      "type": "platform",
+      "group": "core",
+      "layer": 0,
+      "description": "Sample core service 90",
+      "depends_on": [
+        "svc-core-084"
+      ],
+      "docker": {
+        "container": "aither-svc-core-090"
+      }
+    },
+    "svc-inference-091": {
+      "port": 8091,
+      "type": "service",
+      "group": "inference",
+      "layer": 1,
+      "description": "Sample inference service 91",
+      "depends_on": [
+        "svc-inference-085"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-091"
+      }
+    },
+    "svc-memory-092": {
+      "port": 8092,
+      "type": "service",
+      "group": "memory",
+      "layer": 2,
+      "description": "Sample memory service 92",
+      "depends_on": [
+        "svc-memory-086"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-092"
+      }
+    },
+    "svc-gateway-093": {
+      "port": 8093,
+      "type": "service",
+      "group": "gateway",
+      "layer": 3,
+      "description": "Sample gateway service 93",
+      "depends_on": [
+        "svc-gateway-087"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-093"
+      }
+    },
+    "svc-tools-094": {
+      "port": 8094,
+      "type": "service",
+      "group": "tools",
+      "layer": 4,
+      "description": "Sample tools service 94",
+      "depends_on": [
+        "svc-tools-088"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-094"
+      }
+    },
+    "svc-observability-095": {
+      "port": 8095,
+      "type": "service",
+      "group": "observability",
+      "layer": 5,
+      "description": "Sample observability service 95",
+      "depends_on": [
+        "svc-observability-089"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-095"
+      }
+    },
+    "svc-core-096": {
+      "port": 8096,
+      "type": "platform",
+      "group": "core",
+      "layer": 6,
+      "description": "Sample core service 96",
+      "depends_on": [
+        "svc-core-090"
+      ],
+      "docker": {
+        "container": "aither-svc-core-096"
+      }
+    },
+    "svc-inference-097": {
+      "port": 8097,
+      "type": "service",
+      "group": "inference",
+      "layer": 7,
+      "description": "Sample inference service 97",
+      "depends_on": [
+        "svc-inference-091"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-097"
+      }
+    },
+    "svc-memory-098": {
+      "port": 8098,
+      "type": "service",
+      "group": "memory",
+      "layer": 8,
+      "description": "Sample memory service 98",
+      "depends_on": [
+        "svc-memory-092"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-098"
+      }
+    },
+    "svc-gateway-099": {
+      "port": 8099,
+      "type": "service",
+      "group": "gateway",
+      "layer": 9,
+      "description": "Sample gateway service 99",
+      "depends_on": [
+        "svc-gateway-093"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-099"
+      }
+    },
+    "svc-tools-100": {
+      "port": 8100,
+      "type": "service",
+      "group": "tools",
+      "layer": 0,
+      "description": "Sample tools service 100",
+      "depends_on": [
+        "svc-tools-094"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-100"
+      }
+    },
+    "svc-observability-101": {
+      "port": 8101,
+      "type": "service",
+      "group": "observability",
+      "layer": 1,
+      "description": "Sample observability service 101",
+      "depends_on": [
+        "svc-observability-095"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-101"
+      }
+    },
+    "svc-core-102": {
+      "port": 8102,
+      "type": "platform",
+      "group": "core",
+      "layer": 2,
+      "description": "Sample core service 102",
+      "depends_on": [
+        "svc-core-096"
+      ],
+      "docker": {
+        "container": "aither-svc-core-102"
+      }
+    },
+    "svc-inference-103": {
+      "port": 8103,
+      "type": "service",
+      "group": "inference",
+      "layer": 3,
+      "description": "Sample inference service 103",
+      "depends_on": [
+        "svc-inference-097"
+      ],
+      "docker": {
+        "container": "aither-svc-inference-103"
+      }
+    },
+    "svc-memory-104": {
+      "port": 8104,
+      "type": "service",
+      "group": "memory",
+      "layer": 4,
+      "description": "Sample memory service 104",
+      "depends_on": [
+        "svc-memory-098"
+      ],
+      "docker": {
+        "container": "aither-svc-memory-104"
+      }
+    },
+    "svc-gateway-105": {
+      "port": 8105,
+      "type": "service",
+      "group": "gateway",
+      "layer": 5,
+      "description": "Sample gateway service 105",
+      "depends_on": [
+        "svc-gateway-099"
+      ],
+      "docker": {
+        "container": "aither-svc-gateway-105"
+      }
+    },
+    "svc-tools-106": {
+      "port": 8106,
+      "type": "service",
+      "group": "tools",
+      "layer": 6,
+      "description": "Sample tools service 106",
+      "depends_on": [
+        "svc-tools-100"
+      ],
+      "docker": {
+        "container": "aither-svc-tools-106"
+      }
+    },
+    "svc-observability-107": {
+      "port": 8107,
+      "type": "service",
+      "group": "observability",
+      "layer": 7,
+      "description": "Sample observability service 107",
+      "depends_on": [
+        "svc-observability-101"
+      ],
+      "docker": {
+        "container": "aither-svc-observability-107"
+      }
+    }
+  },
+  "health": {
+    "svc-core-000": "Up 14 hours (healthy)",
+    "svc-inference-001": "Up 6 hours (healthy)",
+    "svc-memory-002": "running",
+    "svc-gateway-003": "starting",
+    "svc-tools-004": "unhealthy",
+    "svc-observability-005": "stopped",
+    "svc-core-006": "Up 14 hours (healthy)",
+    "svc-inference-007": "Up 6 hours (healthy)",
+    "svc-memory-008": "running",
+    "svc-gateway-009": "starting",
+    "svc-tools-010": "unhealthy",
+    "svc-observability-011": "stopped",
+    "svc-core-012": "Up 14 hours (healthy)",
+    "svc-inference-013": "Up 6 hours (healthy)",
+    "svc-memory-014": "running",
+    "svc-gateway-015": "starting",
+    "svc-tools-016": "unhealthy",
+    "svc-observability-017": "stopped",
+    "svc-core-018": "Up 14 hours (healthy)",
+    "svc-inference-019": "Up 6 hours (healthy)",
+    "svc-memory-020": "running",
+    "svc-gateway-021": "starting",
+    "svc-tools-022": "unhealthy",
+    "svc-observability-023": "stopped",
+    "svc-core-024": "Up 14 hours (healthy)",
+    "svc-inference-025": "Up 6 hours (healthy)",
+    "svc-memory-026": "running",
+    "svc-gateway-027": "starting",
+    "svc-tools-028": "unhealthy",
+    "svc-observability-029": "stopped",
+    "svc-core-030": "Up 14 hours (healthy)",
+    "svc-inference-031": "Up 6 hours (healthy)",
+    "svc-memory-032": "running",
+    "svc-gateway-033": "starting",
+    "svc-tools-034": "unhealthy",
+    "svc-observability-035": "stopped",
+    "svc-core-036": "Up 14 hours (healthy)",
+    "svc-inference-037": "Up 6 hours (healthy)",
+    "svc-memory-038": "running",
+    "svc-gateway-039": "starting",
+    "svc-tools-040": "unhealthy",
+    "svc-observability-041": "stopped",
+    "svc-core-042": "Up 14 hours (healthy)",
+    "svc-inference-043": "Up 6 hours (healthy)",
+    "svc-memory-044": "running",
+    "svc-gateway-045": "starting",
+    "svc-tools-046": "unhealthy",
+    "svc-observability-047": "stopped",
+    "svc-core-048": "Up 14 hours (healthy)",
+    "svc-inference-049": "Up 6 hours (healthy)",
+    "svc-memory-050": "running",
+    "svc-gateway-051": "starting",
+    "svc-tools-052": "unhealthy",
+    "svc-observability-053": "stopped",
+    "svc-core-054": "Up 14 hours (healthy)",
+    "svc-inference-055": "Up 6 hours (healthy)",
+    "svc-memory-056": "running",
+    "svc-gateway-057": "starting",
+    "svc-tools-058": "unhealthy",
+    "svc-observability-059": "stopped",
+    "svc-core-060": "Up 14 hours (healthy)",
+    "svc-inference-061": "Up 6 hours (healthy)",
+    "svc-memory-062": "running",
+    "svc-gateway-063": "starting",
+    "svc-tools-064": "unhealthy",
+    "svc-observability-065": "stopped",
+    "svc-core-066": "Up 14 hours (healthy)",
+    "svc-inference-067": "Up 6 hours (healthy)",
+    "svc-memory-068": "running",
+    "svc-gateway-069": "starting",
+    "svc-tools-070": "unhealthy",
+    "svc-observability-071": "stopped",
+    "svc-core-072": "Up 14 hours (healthy)",
+    "svc-inference-073": "Up 6 hours (healthy)",
+    "svc-memory-074": "running",
+    "svc-gateway-075": "starting",
+    "svc-tools-076": "unhealthy",
+    "svc-observability-077": "stopped",
+    "svc-core-078": "Up 14 hours (healthy)",
+    "svc-inference-079": "Up 6 hours (healthy)",
+    "svc-memory-080": "running",
+    "svc-gateway-081": "starting",
+    "svc-tools-082": "unhealthy",
+    "svc-observability-083": "stopped",
+    "svc-core-084": "Up 14 hours (healthy)",
+    "svc-inference-085": "Up 6 hours (healthy)",
+    "svc-memory-086": "running",
+    "svc-gateway-087": "starting",
+    "svc-tools-088": "unhealthy",
+    "svc-observability-089": "stopped",
+    "svc-core-090": "Up 14 hours (healthy)",
+    "svc-inference-091": "Up 6 hours (healthy)",
+    "svc-memory-092": "running",
+    "svc-gateway-093": "starting",
+    "svc-tools-094": "unhealthy",
+    "svc-observability-095": "stopped",
+    "svc-core-096": "Up 14 hours (healthy)",
+    "svc-inference-097": "Up 6 hours (healthy)",
+    "svc-memory-098": "running",
+    "svc-gateway-099": "starting",
+    "svc-tools-100": "unhealthy",
+    "svc-observability-101": "stopped",
+    "svc-core-102": "Up 14 hours (healthy)",
+    "svc-inference-103": "Up 6 hours (healthy)",
+    "svc-memory-104": "running",
+    "svc-gateway-105": "starting",
+    "svc-tools-106": "unhealthy",
+    "svc-observability-107": "stopped"
+  }
+}

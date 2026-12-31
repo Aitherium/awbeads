@@ -217,7 +217,7 @@ export function fromEcosystem(
     if (!host) continue;
     const source = `aw:${host}`;
     const target = `awpack:${pk.id}`;
-    if (!nodes.some((n) => n.id === source)) continue;
+    if (!known.has(source)) continue;
     links.push({ source, target, kind: 'parent-child' });
   }
   const seen = new Set<string>();
@@ -258,8 +258,18 @@ export function fromEcosystem(
  */
 export function withEcosystem(inner: BeadData, ecosystem: BeadData): BeadData {
   const ids = new Set(inner.nodes.map((n) => n.id));
+  const linkKey = (l: BeadLink) => `${l.source}\0${l.target}\0${l.kind}`;
+  const seenLinks = new Set(inner.links.map(linkKey));
   return {
     nodes: [...inner.nodes, ...ecosystem.nodes.filter((n) => !ids.has(n.id))],
-    links: [...inner.links, ...ecosystem.links],
+    links: [
+      ...inner.links,
+      ...ecosystem.links.filter((l) => {
+        const key = linkKey(l);
+        if (seenLinks.has(key)) return false;
+        seenLinks.add(key);
+        return true;
+      }),
+    ],
   };
 }

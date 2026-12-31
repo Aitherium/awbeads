@@ -1,0 +1,148 @@
+# Representative Aither World ecosystem registry fixture for standalone tests.
+# When awbeads runs inside the AitherOS monorepo, test/ecosystem.ts reads
+# ../../../../config/ecosystem.yaml directly instead of this fallback.
+bricks:
+  - id: awnix
+    status: public
+    kind: os
+    tagline: Immutable Linux substrate for agents
+    pairs_with: [awdk, awsh, awstorage]
+    includes: [awdk, awsh]
+  - id: awdk
+    status: public
+    kind: runtime
+    tagline: Batteries-included Python agent SDK and local daemon
+    pairs_with: [awm, awgraph, awrelay, awask, awflow]
+    includes: [awsettings, awreport]
+  - id: awsh
+    status: public
+    kind: runtime
+    tagline: Interactive AI shell and TUI cockpit
+    pairs_with: [awdk, awbeads, awkit]
+  - id: awm
+    status: public
+    kind: tool
+    tagline: Scoped agent memory
+    pairs_with: [awdk, awbrain, awstorage]
+  - id: awgraph
+    status: public
+    kind: tool
+    tagline: Call-graph-aware semantic code index
+    pairs_with: [awdk, awgit]
+  - id: awgit
+    status: public
+    kind: tool
+    tagline: Semantic version control with edit-ops and leases
+    pairs_with: [awgraph, awdk]
+  - id: awrelay
+    status: public
+    kind: tool
+    tagline: Portable agent messaging and doors
+    pairs_with: [awdk, awask, awnode]
+  - id: awask
+    status: public
+    kind: tool
+    tagline: Structured decision cards for human-in-the-loop pause
+    pairs_with: [awdk, awrelay, awdesk]
+  - id: awflow
+    status: public
+    kind: runtime
+    tagline: Deterministic workflow runtime with journal replay
+    pairs_with: [awdk, awrun]
+  - id: awrun
+    status: public
+    kind: runtime
+    tagline: Priority-aware queue and runner dispatcher
+    pairs_with: [awflow, awpool]
+  - id: awpool
+    status: public
+    kind: tool
+    tagline: Elastic public CI runner work pool
+    pairs_with: [awrun]
+  - id: awstorage
+    status: public
+    kind: tool
+    tagline: Cross-node drive inventory, diff and attested sweep
+    pairs_with: [awnix, awm, awdit, awseal, awshare]
+  - id: awdit
+    status: public
+    kind: tool
+    tagline: Append-only hash-chained audit trail
+    pairs_with: [awstorage, awseal]
+  - id: awseal
+    status: public
+    kind: tool
+    tagline: Ed25519 artifact signing and key-free verification
+    pairs_with: [awstorage, awdit, awshare]
+  - id: awshare
+    status: public
+    kind: tool
+    tagline: Byte-verified deduplicated directory bundles
+    pairs_with: [awstorage, awseal]
+  - id: awsettings
+    status: public
+    kind: tool
+    tagline: Portable agent permissions and config sync
+    pairs_with: [awdk]
+  - id: awreport
+    status: public
+    kind: tool
+    tagline: Secret-scrubbing duplicate-collapsing bug reports
+    pairs_with: [awdk]
+  - id: awbrain
+    status: public
+    kind: corpus
+    tagline: Linked markdown wiki pinned to evidence
+    pairs_with: [awm, awkno]
+  - id: awkno
+    status: public
+    kind: corpus
+    tagline: Offline man page for the Aither World
+    pairs_with: [awbrain, awdk]
+  - id: awbeads
+    status: public
+    kind: tool
+    tagline: Embeddable spatial universe canvas
+    pairs_with:
+      - awkit
+      - awsh
+      - awdesk
+  - id: awkit
+    status: public
+    kind: tool
+    tagline: Shared React workspace panels for agent surfaces
+    pairs_with: [awbeads, awbonsai, awdesk]
+  - id: awbonsai
+    status: public
+    kind: runtime
+    tagline: In-browser WebGPU Bonsai inference library
+    pairs_with: [awkit, awasp]
+  - id: awdesk
+    status: public
+    kind: runtime
+    tagline: Desktop overlay with tray, avatars and decision cards
+    pairs_with: [awask, awbeads, awkit]
+  - id: awnode
+    status: no-pages
+    kind: tool
+    tagline: Local MCP gateway bridging apps to AI backends
+    pairs_with: [awrelay, awdk]
+  - id: awasp
+    status: planned
+    kind: tool
+    tagline: Bounded streaming weight plane for browser GGUF loads
+    pairs_with: [awbonsai, awkit]
+  - id: awfuture
+    status: unpublished
+    kind: tool
+    tagline: Upcoming brick not yet published
+    pairs_with: [awdk]
+  - id: awlegacy
+    status: merged
+    kind: tool
+    tagline: Retired entry merged into a successor brick
+stacks:
+  - id: minimal-stack
+    status: public
+    kind: stack
+    tagline: Stack section must stop brick parsing
